@@ -1,0 +1,40 @@
+prometheus:
+  ingress:
+    enabled: false
+
+grafana:
+  enabled: true
+  adminPassword: "5BvXkAjWnv8"
+  persistence:
+    enabled: false
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: "letsencrypt-prod"
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - grafana-staging.louco.app
+    tls:
+      - hosts:
+          - grafana-staging.louco.app
+        secretName: grafana-tls
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL
+    datasources:
+      enabled: true
+      searchNamespace: ALL
+
+alertmanager:
+  enabled: true
+
+nodeExporter:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true
+
+prometheusOperator:
+  enabled: true

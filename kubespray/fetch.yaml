@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fetch-eventim
+  namespace: louco
+spec:
+  ttlSecondsAfterFinished: 60
+  template:
+    spec:
+      containers:
+      - name: louco-api
+        image: loucoapp/louco-api:latest
+        command: ["php", "artisan", "fetch:eventim"]
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Never
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fetch-myticket
+  namespace: louco
+spec:
+  ttlSecondsAfterFinished: 60
+  template:
+    spec:
+      containers:
+      - name: louco-api
+        image: loucoapp/louco-api:latest
+        command: ["php", "artisan", "fetch:myticket"]
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Never
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fetch-ticketmaster
+  namespace: louco
+spec:
+  ttlSecondsAfterFinished: 60
+  template:
+    spec:
+      containers:
+      - name: louco-api
+        image: loucoapp/louco-api:latest
+        command: ["php", "artisan", "fetch:ticketmaster"]
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Never
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fetch-reservix
+  namespace: louco
+spec:
+  ttlSecondsAfterFinished: 60
+  template:
+    spec:
+      containers:
+      - name: louco-api
+        image: loucoapp/louco-api:latest
+        command: ["php", "artisan", "fetch:reservix"]
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Never

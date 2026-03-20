@@ -1,0 +1,15 @@
+loki:
+  enabled: true
+  persistence:
+    enabled: true
+    storageClassName: "hcloud-volumes"
+    accessModes:
+      - ReadWriteOnce
+    size: 10Gi   # ihtiyacına göre 10Gi, 50Gi yapabilirsin
+  config:
+    table_manager:
+      retention_deletes_enabled: true
+      retention_period: 30d   # logları 7 gün sakla (ihtiyacına göre arttırabilirsin)
+
+ingress:
+  enabled: false
